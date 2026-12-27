@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TimeArc — Know where your day went, without it leaving your PC</title>
+  <meta name="description" content="TimeArc is a free, local-first screen-time tracker for Windows 10/11. Apps, websites from tab titles, limits, Pomodoro and backups in one local database. No account, no cloud.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TimeArc">
+  <meta property="og:url" content="https://solai577.github.io/timearc/">
+  <meta property="og:title" content="TimeArc — Know where your day went, without it leaving your PC">
+  <meta property="og:description" content="A free, local-first screen-time tracker for Windows 10/11. All history stays in one SQLite database on your PC.">
+  <meta property="og:image" content="https://solai577.github.io/timearc/assets/screenshots/01-dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TimeArc — back to top">
+        <img src="assets/brand-mark.svg" width="30" height="30" alt="">
+        <span class="brand-name">TimeArc</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-ext" href="https://github.com/solai577/timearc" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================ HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-head">
+          <p class="eyebrow">
+            <img src="assets/brand-mark.svg" width="14" height="14" alt="">
+            LOCAL SCREEN TIME
+          </p>
+          <h1 id="hero-title">Know where your day went &mdash; <br class="hero-br">without it leaving your PC.</h1>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="hero-sub">TimeArc is a free, local-first screen-time tracker for Windows 10 and 11. It samples the foreground window every 5&nbsp;seconds, keeps the history in one SQLite database on your PC, and shows you where the hours went.</p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" id="downloadBtn" href="https://github.com/solai577/timearc/releases/latest">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+                Download for Windows
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/solai577/timearc" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <p class="hero-facts">Free &middot; Windows 10/11 &middot; 64-bit</p>
+            <p class="release-line" id="releaseLine" aria-live="polite">Version <span id="releaseVersion">1.4.0</span><span class="sep"> &middot; </span><span id="releaseSize">15.1 MB</span><span class="sep sep--before-sha"> &middot; </span><span id="releaseSha">SHA-256 in SHA256SUMS.txt</span></p>
+          </div>
+
+          <figure class="hero-shot">
+            <span class="shot-glow" aria-hidden="true"></span>
+            <img src="assets/screenshots/01-dashboard.png" width="1280" height="860" fetchpriority="high" alt="The TimeArc dashboard on a sample day: 2 h 20 m of usage, an hourly line chart, and app totals led by YouTube, Visual Studio Code and GitHub.">
+            <figcaption>The TimeArc 1.4.0 dashboard on its bundled sample day &mdash; 2 h 20 m tracked.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- One sample day, drawn from the demo rows the app ships with -->
+      <div class="dayband" role="img" aria-label="One sample day from TimeArc's bundled demo data: 2 hours 20 minutes tracked. Work: Visual Studio Code 31 minutes at 8:00, GitHub 25 minutes at 9:00, Stack Overflow 12 minutes at 10:00. Entertainment: YouTube 54 minutes at 11:00, Spotify 18 minutes at 19:00.">
+        <div class="container">
+          <div class="dayband-head" aria-hidden="true">
+            <span class="dayband-title">One sample day</span>
+            <span class="dayband-total">2 h 20 m tracked across five sessions</span>
+            <span class="dayband-legend">
+              <span class="legend-item"><i class="legend-dot" style="--c:var(--accent)"></i>Work 1 h 8 m</span>
+              <span class="legend-item"><i class="legend-dot" style="--c:var(--pink)"></i>Entertainment 1 h 12 m</span>
+            </span>
+          </div>
+          <div class="dayband-chart" aria-hidden="true">
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot" title="08:00 · Visual Studio Code · 31 m"><span class="day-bar" style="--v:52%;--c:var(--accent)"></span></span>
+            <span class="day-slot" title="09:00 · GitHub · 25 m"><span class="day-bar" style="--v:42%;--c:var(--accent)"></span></span>
+            <span class="day-slot" title="10:00 · Stack Overflow · 12 m"><span class="day-bar" style="--v:20%;--c:var(--accent)"></span></span>
+            <span class="day-slot" title="11:00 · YouTube · 54 m"><span class="day-bar" style="--v:90%;--c:var(--pink)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot" title="19:00 · Spotify · 18 m"><span class="day-bar" style="--v:30%;--c:var(--pink)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+            <span class="day-slot"><span class="day-bar" style="--v:0%;--c:var(--accent)"></span></span>
+          </div>
+          <div class="day-axis" aria-hidden="true">
+            <span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== SHOWCASE -->
+    <section class="section showcase" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span class="kicker-num">01</span> Screens</p>
+            <h2 id="screenshots-title">See your day.</h2>
+          </div>
+          <p class="lede">Three real screens from TimeArc 1.4.0, captured on the app&rsquo;s bundled sample day: the dashboard, usage limits and settings. Open any frame for the full-size image.</p>
+        </header>
+
+        <div class="shows">
+          <figure class="show-card">
+            <a class="show-frame" href="assets/screenshots/01-dashboard.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot of the TimeArc dashboard">
+              <img src="assets/screenshots/01-dashboard.png" width="1280" height="860" loading="lazy" alt="TimeArc dashboard: 2 h 20 m tracked today, hourly line chart, top apps and a category split.">
+            </a>
+            <figcaption>
+              <p class="show-tag">A &middot; Dashboard</p>
+              <h3>Today at a glance</h3>
+              <p>Total time, an hourly line chart, and the apps and sites behind it &mdash; all read from your local database.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="show-card">
+            <a class="show-frame" href="assets/screenshots/02-limits.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot of TimeArc usage limits">
+              <img src="assets/screenshots/02-limits.png" width="1280" height="860" loading="lazy" alt="TimeArc usage limits: a 30-minute daily limit on a demo app shown with progress and over-limit state.">
+            </a>
+            <figcaption>
+              <p class="show-tag">B &middot; Usage Limits</p>
+              <h3>Budgets that nudge</h3>
+              <p>A daily budget per app or website, progress as the day runs, and an over-limit state with a tray notification.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="show-card">
+            <a class="show-frame" href="assets/screenshots/05-settings.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot of TimeArc settings">
+              <img src="assets/screenshots/05-settings.png" width="1280" height="860" loading="lazy" alt="TimeArc settings: monitoring, startup, updates, backups and data controls in one page.">
+            </a>
+            <figcaption>
+              <p class="show-tag">C &middot; Settings</p>
+              <h3>You hold the switches</h3>
+              <p>Startup, update checks, notifications, automatic backups and data controls in one place &mdash; including turning the update check off.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== FEATURES -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span class="kicker-num">02</span> Features</p>
+            <h2 id="features-title">Six things TimeArc does, <br>against one local database.</h2>
+          </div>
+          <p class="lede">No account is needed to use any of it. The supervisor runs quietly in the tray; the dashboard is just a window onto the data it collects.</p>
+        </header>
+
+        <div class="bento">
+          <article class="feat feat--tracking">
+            <p class="feat-tag"><span class="feat-num">01</span> Tracking</p>
+            <div class="feat-split">
+              <div>
+                <h3>All-day automatic tracking</h3>
+                <p>A lightweight supervisor and a separate tracker sample the foreground window, record the app and window title, and add the session to your local database. Closing the dashboard window unloads WebView2 &mdash; tracking keeps running in the tray.</p>
+              </div>
+              <div class="cadence" aria-hidden="true">
+                <span class="cadence-num">5 s</span>
+                <span class="cadence-label">between samples<br>(configurable)</span>
+              </div>
+            </div>
+            <ul class="feat-notes">
+              <li>Ignores TimeArc&rsquo;s own window and Windows shell surfaces</li>
+              <li>Stops counting after 2 minutes without input</li>
+              <li>Splits sessions at midnight and resumes after a restart or sign-in</li>
+            </ul>
+          </article>
+
+          <article class="feat feat--limits">
+            <p class="feat-tag"><span class="feat-num">02</span> Limits</p>
+            <h3>Limits &amp; nudges</h3>
+            <p>Set a daily budget per app or website. Progress bars fill as the day runs, the row flips to over-limit, and the tray sends a Windows notification when you cross the line. Limits are a nudge: nothing is blocked or closed.</p>
+            <div class="limit-demo" aria-hidden="true">
+              <div class="limit-row">
+                <span class="limit-name">YouTube</span>
+                <span class="limit-track"><i style="width:100%;background:var(--pink)"></i></span>
+                <span class="limit-val">54 m / 30 m</span>
+              </div>
+              <div class="limit-row">
+                <span class="limit-name">VS Code</span>
+                <span class="limit-track"><i style="width:26%;background:var(--accent)"></i></span>
+                <span class="limit-val">31 m / 2 h</span>
+              </div>
+            </div>
+            <p class="feat-foot">Send test notification confirms alerts work on your PC.</p>
+          </article>
+
+          <article class="feat feat--pomodoro">
+            <p class="feat-tag"><span class="feat-num">03</span> Focus</p>
+            <h3>Pomodoro</h3>
+            <p>Focus, short-break and long-break timers that keep running while you move between pages, with a 7-day focus history.</p>
+            <div class="chip-row" aria-hidden="true">
+              <span class="chip">Focus</span>
+              <span class="chip">Short break</span>
+              <span class="chip">Long break</span>
+            </div>
+          </article>
+
+          <article class="feat feat--categories">
+            <p class="feat-tag"><span class="feat-num">04</span> Order</p>
+            <h3>Categories</h3>
+            <p>Work, Productivity, Social, Entertainment and Other. Reassign an app or site and its history updates instantly &mdash; local rules, no sync, no waiting.</p>
+            <div class="cat-row" aria-hidden="true">
+              <span class="cat"><i style="--c:var(--accent)"></i>Work</span>
+              <span class="cat"><i style="--c:var(--green)"></i>Productivity</span>
+              <span class="cat"><i style="--c:var(--amber)"></i>Social</span>
+              <span class="cat"><i style="--c:var(--pink)"></i>Entertainment</span>
+              <span class="cat"><i style="--c:#9a9ca8"></i>Other</span>
+            </div>
+          </article>
+
+          <article class="feat feat--websites">
+            <p class="feat-tag"><span class="feat-num">05</span> Web</p>
+            <h3>Websites from tab titles only</h3>
+            <p>Chrome and Edge tab titles are matched against a local list of site names, and only the label is kept. TimeArc never reads URLs, page content or cookies &mdash; unknown sites stay under the browser app.</p>
+            <div class="chip-row" aria-hidden="true">
+              <span class="chip">Chrome</span>
+              <span class="chip">Edge</span>
+              <span class="chip chip--quiet">tab titles only</span>
+            </div>
+          </article>
+
+          <article class="feat feat--backups">
+            <div class="feat-backups-copy">
+              <p class="feat-tag"><span class="feat-num">06</span> Data out</p>
+              <h3>CSV export + automatic backups</h3>
+              <p>Export one day or all history as CSV. Take a manual snapshot whenever you like; the supervisor also writes an automatic daily backup and keeps the newest 14 copies. Manual backups are never pruned.</p>
+            </div>
+            <ul class="file-row" aria-hidden="true">
+              <li><span class="file-name">usage.db</span><span class="file-note">live database</span></li>
+              <li><span class="file-name">auto-usage-2026-12-24.db</span><span class="file-note">daily snapshot</span></li>
+              <li><span class="file-name">export-2026-12-24.csv</span><span class="file-note">CSV export</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= PRIVACY -->
+    <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="privacy-top">
+          <div class="privacy-copy">
+            <p class="kicker kicker--light"><span class="kicker-num">03</span> Privacy</p>
+            <h2 id="privacy-title">No account. No cloud. No telemetry. <span class="grad-text">One local database you own.</span></h2>
+            <p class="privacy-lede">Window titles can hold document names, page titles and search terms. That is the most personal data on your PC, so it never leaves it: no analytics, no crash reports, no sync, no account.</p>
+            <ul class="privacy-points">
+              <li><strong>Stored locally.</strong> Sessions, limits, categories, Pomodoro history and settings live in <code>%LOCALAPPDATA%\TimeArc\usage.db</code>.</li>
+              <li><strong>Never uploaded.</strong> Window titles stay in that SQLite file. There is no server to send them to.</li>
+              <li><strong>Yours to delete.</strong> Clear history in Settings &rarr; Data, or quit TimeArc and delete the folder.</li>
+            </ul>
+          </div>
+
+          <aside class="db-card" aria-label="What TimeArc keeps in %LOCALAPPDATA%\TimeArc">
+            <div class="db-card-head">
+              <img src="assets/brand-mark.svg" width="20" height="20" alt="">
+              <code>%LOCALAPPDATA%\TimeArc\</code>
+              <span class="db-badge">on this PC only</span>
+            </div>
+            <ul class="db-tree">
+              <li>
+                <span class="db-name">usage.db</span>
+                <span class="db-note">SQLite &middot; sessions, limits, categories, settings</span>
+              </li>
+              <li>
+                <span class="db-name">backups\</span>
+                <span class="db-note">manual snapshots + newest 14 automatic daily backups</span>
+              </li>
+              <li>
+                <span class="db-name">logs\app.log</span>
+                <span class="db-note">local launcher, server and tracker log</span>
+              </li>
+              <li>
+                <span class="db-name">WebView2\</span>
+                <span class="db-note">isolated profile for the dashboard window</span>
+              </li>
+            </ul>
+            <div class="db-zero">
+              <span class="db-zero-num">0</span>
+              <span class="db-zero-label">outbound requests from the dashboard</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="update-grid">
+          <div class="update-main">
+            <h3>The one outbound request</h3>
+            <p>TimeArc&rsquo;s only outbound request is the update check, made by the background supervisor to <code>https://api.github.com/repos/solai577/timearc/releases/latest</code> with user agent <code>TimeArc/1.4.0</code> &mdash; on start and at most once every 24 hours. Automatic checks are on by default and can be turned off in <strong>Settings &rarr; Updates</strong>. An update is downloaded only when you click <strong>Install update</strong>, and it must match the SHA-256 in <code>SHA256SUMS.txt</code> before it runs.</p>
+            <p class="update-links"><a href="https://github.com/solai577/timearc/blob/main/PRIVACY.md" rel="noopener">Read the full privacy note <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <div class="page-note">
+            <h3>On this page</h3>
+            <p>No analytics, no cookies, no third-party fonts or scripts. Its only external request is GitHub&rsquo;s public releases API, used to fill in the download link, version, size and checksum. If that request fails, the button falls back to GitHub Releases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= HONESTY -->
+    <section class="section honesty" id="honesty" aria-labelledby="honesty-title">
+      <div class="container honesty-grid">
+        <div class="honesty-intro">
+          <p class="kicker"><span class="kicker-num">04</span> Honest limits</p>
+          <h2 id="honesty-title">What TimeArc doesn&rsquo;t do.</h2>
+          <p class="lede">It is a small local tool, not a parental-control suite. Each of these is a deliberate boundary &mdash; here is exactly where the record stops.</p>
+        </div>
+
+        <dl class="limits-list">
+          <div class="limit-item">
+            <dt>It doesn&rsquo;t catch every glance.</dt>
+            <dd>The foreground window is sampled every 5 seconds (configurable), so very brief switches between windows can be undercounted.</dd>
+          </div>
+          <div class="limit-item">
+            <dt>It doesn&rsquo;t block anything.</dt>
+            <dd>Limits send a Windows notification from the tray. Apps and websites are never blocked, locked or closed &mdash; a limit is a nudge.</dd>
+          </div>
+          <div class="limit-item">
+            <dt>It doesn&rsquo;t read the web.</dt>
+            <dd>Websites come from Chrome and Edge tab titles only. No URLs, no page content, no private-browsing state; unknown sites stay under the browser app.</dd>
+          </div>
+          <div class="limit-item">
+            <dt>It isn&rsquo;t for other systems.</dt>
+            <dd>Windows 10 and 11, 64-bit only. There is no macOS, Linux, mobile or Microsoft Store build.</dd>
+          </div>
+          <div class="limit-item">
+            <dt>It doesn&rsquo;t count time before <span class="nowrap">sign-in.</span></dt>
+            <dd>The tracker runs inside your signed-in Windows session. Hours on the lock screen, the sign-in screen or with the PC shut down are not counted.</dd>
+          </div>
+          <div class="limit-item">
+            <dt>It isn&rsquo;t code-signed in 1.4.0.</dt>
+            <dd>Windows SmartScreen may warn the first time you run the installer. Verify the SHA-256 below before running; the build pipeline is ready for a certificate in a future release.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ========================================================= INSTALL -->
+    <section class="section install" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span class="kicker-num">05</span> Install</p>
+            <h2 id="install-title">Three steps, no admin prompt.</h2>
+          </div>
+          <p class="lede">TimeArc installs for your user only, under <code>%LOCALAPPDATA%\Programs\TimeArc</code>. Your history stays in <code>%LOCALAPPDATA%\TimeArc</code> and survives upgrades and uninstalls.</p>
+        </header>
+
+        <div class="steps">
+          <article class="step">
+            <p class="step-tag"><span class="step-num">Step 01</span> Download</p>
+            <h3>Get the installer</h3>
+            <p>Download <code>TimeArcSetup-1.4.0.exe</code> (15.1 MB) from GitHub Releases. The button at the top of this page always points at the latest release.</p>
+            <p class="step-link"><a href="https://github.com/solai577/timearc/releases/latest" rel="noopener">Open GitHub Releases <span aria-hidden="true">↗</span></a></p>
+          </article>
+
+          <article class="step">
+            <p class="step-tag"><span class="step-num">Step 02</span> Run</p>
+            <h3>Run the installer</h3>
+            <p>It installs for you alone and needs no administrator prompt. You get a Start Menu shortcut and an optional desktop shortcut; &ldquo;Start TimeArc when I sign in&rdquo; is on by default and can be changed in setup or later under <strong>Settings &rarr; Startup</strong>.</p>
+            <p>If WebView2 is missing, setup runs Microsoft&rsquo;s signed Evergreen bootstrapper, which needs internet for that step.</p>
+          </article>
+
+          <article class="step step--verify">
+            <p class="step-tag"><span class="step-num">Step 03</span> Verify</p>
+            <h3>Check the SHA-256</h3>
+            <p>In PowerShell, in the folder where the installer was saved:</p>
+            <pre class="code"><code>Get-FileHash .\TimeArcSetup-1.4.0.exe -Algorithm SHA256</code></pre>
+            <p>The result must match <code>SHA256SUMS.txt</code> from the same release. If it does not match, don&rsquo;t run the file.</p>
+            <p class="step-link"><a href="https://github.com/solai577/timearc/releases/latest" rel="noopener">Get SHA256SUMS.txt from Releases <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+
+        <aside class="smartscreen" aria-label="SmartScreen note for the unsigned build">
+          <span class="smartscreen-mark" aria-hidden="true">!</span>
+          <div>
+            <h3>Unsigned build: what SmartScreen may say</h3>
+            <p>TimeArc 1.4.0 is not code-signed, so Windows SmartScreen may show &ldquo;Windows protected your PC&rdquo; or &ldquo;Unknown publisher&rdquo; the first time you run the installer. If the SHA-256 matches, choose <strong>More info &rarr; Run anyway</strong>. If it doesn&rsquo;t match, stop.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================= FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <p class="kicker"><span class="kicker-num">06</span> FAQ</p>
+          <h2 id="faq-title">Questions, answered.</h2>
+          <p class="lede">Still unsure about something? Open an issue on GitHub &mdash; please don&rsquo;t paste window titles or personal logs into a public issue.</p>
+          <p class="step-link"><a href="https://github.com/solai577/timearc/issues" rel="noopener">Ask in GitHub Issues <span aria-hidden="true">↗</span></a></p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Is TimeArc really free?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. TimeArc is free and open source under the MIT license &mdash; no account, no subscription and no paid tier. The installer is on GitHub Releases and the full source is on GitHub.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Where does my data live?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>In one SQLite database at <code>%LOCALAPPDATA%\TimeArc\usage.db</code>, with backups in <code>backups\</code> and logs in <code>logs\app.log</code>. Window titles stay in that local database and are never uploaded. Uninstalling keeps the folder; delete it yourself to erase the history.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does TimeArc make network requests?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>One. The background supervisor checks <code>https://api.github.com/repos/solai577/timearc/releases/latest</code> (user agent <code>TimeArc/1.4.0</code>) on start and at most once every 24 hours. Automatic checks are on by default and can be turned off in <strong>Settings &rarr; Updates</strong>; with them off the app makes no outbound requests. An update is downloaded only when you click <strong>Install update</strong>, and it must match the SHA-256 in <code>SHA256SUMS.txt</code> before it runs. The <a href="https://github.com/solai577/timearc/blob/main/PRIVACY.md" rel="noopener">privacy note</a> lists every detail.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Why does Windows warn about the download?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>TimeArc 1.4.0 is unsigned, so SmartScreen may show &ldquo;Unknown publisher&rdquo;. Verify the SHA-256 against <code>SHA256SUMS.txt</code> first, then choose <strong>More info &rarr; Run anyway</strong>. The build pipeline already supports signing for a future release (<a href="https://github.com/solai577/timearc/blob/main/docs/SIGNING.md" rel="noopener">docs/SIGNING.md</a>).</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Will I lose my history if I uninstall?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. The uninstaller removes the app and its shortcuts but intentionally keeps <code>%LOCALAPPDATA%\TimeArc</code>, including <code>usage.db</code> and the automatic backups. Reinstalling picks the history up again. To delete it, remove that folder.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Is it open source? Can I build it myself?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes &mdash; MIT licensed, source at <a href="https://github.com/solai577/timearc" rel="noopener">github.com/solai577/timearc</a>. The runtime is Python&rsquo;s standard library with a WebView2 dashboard; <a href="https://github.com/solai577/timearc/blob/main/BUILD.md" rel="noopener">BUILD.md</a> covers building from source and <a href="https://github.com/solai577/timearc/blob/main/docs/RELEASING.md" rel="noopener">docs/RELEASING.md</a> covers releases.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================== FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top" aria-label="TimeArc — back to top">
+          <img src="assets/brand-mark.svg" width="28" height="28" alt="">
+          <span class="brand-name">TimeArc</span>
+        </a>
+        <p>Free, local-first screen time for Windows 10 and 11. Your day stays on your PC.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h3>Project</h3>
+          <a href="https://github.com/solai577/timearc" rel="noopener">GitHub</a>
+          <a href="https://github.com/solai577/timearc/releases" rel="noopener">Releases</a>
+          <a href="https://github.com/solai577/timearc/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
+        </div>
+        <div>
+          <h3>Trust</h3>
+          <a href="https://github.com/solai577/timearc/blob/main/PRIVACY.md" rel="noopener">Privacy</a>
+          <a href="https://github.com/solai577/timearc/blob/main/SECURITY.md" rel="noopener">Security</a>
+          <a href="https://github.com/solai577/timearc/blob/main/LICENSE" rel="noopener">MIT</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 solai &middot; Free and open source under the MIT License.</p>
+      <p>1.4.0 is an unsigned build &middot; <a href="https://github.com/solai577/timearc/releases/latest" rel="noopener">TimeArcSetup-1.4.0.exe</a></p>
+    </div>
+  </footer>
+</body>
+</html>
