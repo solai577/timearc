@@ -1,0 +1,16 @@
+data/*.db
+data/*.db-wal
+data/*.db-shm
+__pycache__/
+*.pyc
+*.log
+tools/shots/
+.build/
+build/
+dist/
+release/
+TimeArc.exe
+TimeArcTray.exe
+data/
+updates/
+*.bak-*
